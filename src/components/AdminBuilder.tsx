@@ -342,7 +342,7 @@ export function AdminBuilder() {
         <div className="max-w-7xl mx-auto px-5 md:px-8 h-18 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <Link
-              href="/"
+              href="/studio"
               className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] px-3.5 py-2 rounded-full border border-[#1E1A16]/15 hover:border-[#A68246] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />

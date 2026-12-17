@@ -10,7 +10,13 @@ import {
 } from "@/lib/client-store";
 import { InvitationExperience } from "@/components/InvitationExperience";
 
-export function InvitationClientBridge({ slug }: { slug: string }) {
+export function InvitationClientBridge({
+  slug,
+  guestOnly = false,
+}: {
+  slug: string;
+  guestOnly?: boolean;
+}) {
   const searchParams = useSearchParams();
   const to = searchParams.get("to") ?? undefined;
 
@@ -41,6 +47,7 @@ export function InvitationClientBridge({ slug }: { slug: string }) {
         initialGuestName={to}
         customConfig={customRecord.config}
         customSlug={customRecord.slug}
+        guestOnly={guestOnly}
       />
     );
   }
@@ -51,6 +58,7 @@ export function InvitationClientBridge({ slug }: { slug: string }) {
       key={`theme-${fallbackTheme.id}`}
       initialThemeId={fallbackTheme.id}
       initialGuestName={to}
+      guestOnly={guestOnly}
     />
   );
 }

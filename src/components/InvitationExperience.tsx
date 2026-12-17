@@ -75,11 +75,13 @@ export function InvitationExperience({
   initialGuestName,
   customConfig,
   customSlug,
+  guestOnly = false,
 }: {
   initialThemeId: ThemeId;
   initialGuestName?: string;
   customConfig?: ThemeConfig;
   customSlug?: string;
+  guestOnly?: boolean;
 }) {
   const [themeId, setThemeId] = useState<ThemeId>(initialThemeId);
   const styleTheme = THEMES[themeId];
@@ -223,8 +225,8 @@ export function InvitationExperience({
         color: p.text,
       }}
     >
-      {/* Floating Atelier Demo Switcher Bar */}
-      {showStudioBar ? (
+      {/* Floating Atelier Demo Switcher Bar (hidden in pure guestOnly mode) */}
+      {!guestOnly && (showStudioBar ? (
         <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-4xl">
           <div
             className="flex flex-wrap items-center justify-between gap-2 rounded-full px-3.5 py-2 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.16)]"
@@ -238,7 +240,7 @@ export function InvitationExperience({
           >
             <div className="flex items-center gap-2">
               <Link
-                href="/"
+                href="/studio"
                 className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full transition-opacity hover:opacity-75"
                 style={{ backgroundColor: p.accentSoft, color: p.accent }}
               >
@@ -312,7 +314,7 @@ export function InvitationExperience({
           <Eye className="w-3.5 h-3.5" />
           <span>Atelier Bar</span>
         </button>
-      )}
+      ))}
 
       {/* STAGE 0: EDITORIAL COUPLE-NAME LOADING SCREEN */}
       <AnimatePresence>
@@ -1292,10 +1294,18 @@ export function InvitationExperience({
               className="mt-2 text-[11px] uppercase tracking-[0.28em]"
               style={{ color: p.muted }}
             >
-              Crafted Exclusively by{" "}
-              <Link href="/" className="underline underline-offset-4">
-                KISAH ATELIER
-              </Link>
+              {guestOnly ? (
+                <>
+                  {theme.couple.dateDisplay} &bull; {theme.couple.city}
+                </>
+              ) : (
+                <>
+                  Crafted Exclusively by{" "}
+                  <Link href="/studio" className="underline underline-offset-4">
+                    KISAH ATELIER
+                  </Link>
+                </>
+              )}
             </p>
           </footer>
         </motion.main>

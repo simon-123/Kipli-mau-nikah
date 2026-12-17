@@ -29,9 +29,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KISAH ATELIER — Bespoke Digital Wedding Invitations",
+  title: "Undangan Pernikahan Ananda & Rafi — Sabtu, 19 Desember 2026",
   description:
-    "Studio undangan pernikahan digital bergaya editorial dengan personalisasi tamu, segel lilin interaktif, musik ambient, RSVP, dan pilihan tema kurasi.",
+    "Dengan memohon rahmat dan ridho-Nya, kami mengundang Anda menghadiri hari bahagia Ananda Aprilia Sari & Rafi Zakyy Afrhiza di PPKDJU Cilincing, Jakarta Utara.",
 };
 
 export default function RootLayout({

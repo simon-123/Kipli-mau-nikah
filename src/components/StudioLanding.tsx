@@ -190,7 +190,7 @@ export function StudioLanding() {
       {/* 1. TOP ATELIER NAVIGATION */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-[#FAF7F2]/85 border-b border-[#1E1A16]/10">
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-18 flex items-center justify-between">
-          <Link href="/" className="flex items-baseline gap-2.5">
+          <Link href="/studio" className="flex items-baseline gap-2.5">
             <span className="font-serif text-2xl tracking-[0.06em] font-medium">
               KISAH
             </span>
